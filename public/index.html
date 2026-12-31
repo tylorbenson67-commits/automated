@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Relay business calling dashboard" />
+    <title>Relay · Business calling</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Relay home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7.2 3.8 9.7 8 7.8 9.9c1.1 2.4 3 4.3 5.4 5.4l1.9-1.9 4.2 2.5-.8 3.2c-.2.8-.9 1.3-1.7 1.2C9.4 19.5 4.5 14.6 3.8 7.3c-.1-.8.4-1.5 1.2-1.7l2.2-.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">relay<span>.</span></span>
+        </a>
+        <p class="brand-caption">BUSINESS CALLING</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#overview">
+            <span class="nav-icon" aria-hidden="true">⌂</span> Overview
+          </a>
+          <a class="nav-item" href="#calls">
+            <span class="nav-icon" aria-hidden="true">↗</span> Call activity
+          </a>
+          <a class="nav-item" href="#setup">
+            <span class="nav-icon" aria-hidden="true">⚙</span> Setup & webhooks
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="system-card">
+            <span class="system-dot"></span>
+            <div><strong>System online</strong><small id="sidebar-mode">Demo mode</small></div>
+          </div>
+          <p>Local MVP · Single instance</p>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+            <h1>Your calls, on autopilot.</h1>
+            <p class="subtitle">A simple place to reach customers and keep every call in view.</p>
+          </div>
+          <div class="topbar-actions">
+            <span class="mode-pill demo" id="mode-badge"><span></span> Demo mode</span>
+            <button class="button button-secondary refresh-button" id="refresh-button" type="button" title="Refresh dashboard">↻ <span>Refresh</span></button>
+          </div>
+        </header>
+
+        <div class="demo-banner" id="demo-banner">
+          <span class="banner-icon" aria-hidden="true">i</span>
+          <div><strong>You’re exploring in demo mode.</strong><p>No phone calls are placed. Connect Twilio in Settings to make live calls.</p></div>
+          <a href="#setup">View setup <span aria-hidden="true">→</span></a>
+        </div>
+
+        <section class="stats-grid" aria-label="Call statistics">
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon purple" aria-hidden="true">↗</span><span class="stat-label">TOTAL CALLS</span></div>
+            <strong class="stat-value" id="stat-total">—</strong>
+            <span class="stat-caption">All time</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon green" aria-hidden="true">✓</span><span class="stat-label">COMPLETED</span></div>
+            <strong class="stat-value" id="stat-completed">—</strong>
+            <span class="stat-caption">Calls finished</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon amber" aria-hidden="true">◷</span><span class="stat-label">ACTIVE NOW</span></div>
+            <strong class="stat-value" id="stat-active">—</strong>
+            <span class="stat-caption">In the call pipeline</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon blue" aria-hidden="true">◔</span><span class="stat-label">COMPLETION RATE</span></div>
+            <strong class="stat-value" id="stat-rate">—</strong>
+            <span class="stat-caption">Completed of all calls</span>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="panel composer-panel">
+            <div class="panel-heading">
+              <div><p class="section-kicker">NEW OUTBOUND CALL</p><h2>Start a conversation</h2></div>
+              <span class="panel-icon" aria-hidden="true">☎</span>
+            </div>
+            <p class="panel-description">Add a recipient and a script. Relay will handle the rest.</p>
+            <form id="call-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="to">Recipient number</label>
+                  <input id="to" name="to" type="tel" placeholder="+1 555 123 4567" autocomplete="tel" required />
+                  <small>Include country code</small>
+                </div>
+                <div class="field">
+                  <label for="from">Sender number <span>Optional</span></label>
+                  <input id="from" name="from" type="tel" placeholder="+1 555 000 0000" autocomplete="tel" />
+                  <small id="from-hint">Defaults to your Twilio number</small>
+                </div>
+              </div>
+              <div class="field">
+                <label for="businessName">Business name</label>
+                <input id="businessName" name="businessName" type="text" placeholder="Acme Dental" maxlength="120" required />
+              </div>
+              <div class="field">
+                <div class="label-row"><label for="message">Call script</label><span id="message-count">0 / 1000</span></div>
+                <textarea id="message" name="message" rows="5" maxlength="1000" placeholder="Hi, this is a reminder about your appointment tomorrow at 10 AM. Reply yes to confirm." required></textarea>
+                <small>Keep it concise and natural for text-to-speech.</small>
+              </div>
+              <div class="form-footer">
+                <p class="consent-note"><span aria-hidden="true">✓</span> Only call people who have opted in.</p>
+                <button class="button button-primary" id="submit-call" type="submit">Place call <span aria-hidden="true">↗</span></button>
+              </div>
+            </form>
+          </article>
+
+          <article class="panel activity-panel" id="calls">
+            <div class="panel-heading activity-heading">
+              <div><p class="section-kicker">CALL LOG</p><h2>Recent activity</h2></div>
+              <span class="live-label"><span></span> LIVE LOG</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Recipient</th><th>Business / script</th><th>Status</th><th>Duration</th><th>Created</th></tr></thead>
+                <tbody id="calls-body"><tr><td colspan="5" class="empty-state">Loading your call activity…</td></tr></tbody>
+              </table>
+            </div>
+            <div class="activity-footer"><span id="activity-count">No calls yet</span><span id="failed-count">0 need attention</span></div>
+          </article>
+        </section>
+
+        <section class="panel setup-panel" id="setup">
+          <div class="setup-heading"><div><p class="section-kicker">CONNECT YOUR PHONE NUMBER</p><h2>Go from demo to real calls</h2></div><span class="setup-badge">3 quick steps</span></div>
+          <div class="setup-grid">
+            <div class="setup-step"><span class="step-number">01</span><div><h3>Create a Twilio account</h3><p>Add your account SID, auth token, and a verified business phone number.</p></div></div>
+            <div class="setup-step"><span class="step-number">02</span><div><h3>Add the environment keys</h3><p>Copy <code>.env.example</code> to <code>.env</code> and switch to Twilio mode.</p></div></div>
+            <div class="setup-step"><span class="step-number">03</span><div><h3>Point Twilio here</h3><p>Use the voice webhook below as a POST URL in your Twilio number settings.</p></div></div>
+          </div>
+          <div class="webhook-list">
+            <div class="webhook-row"><div><span>VOICE WEBHOOK · POST</span><code id="voice-webhook">/api/webhooks/twilio/voice</code></div><button class="copy-button" type="button" data-copy-target="voice-webhook">Copy</button></div>
+            <div class="webhook-row"><div><span>STATUS CALLBACK · AUTOMATIC</span><code id="status-webhook">/api/webhooks/twilio/status</code></div><button class="copy-button" type="button" data-copy-target="status-webhook">Copy</button></div>
+          </div>
+          <p class="setup-footnote">For live calls, PUBLIC_BASE_URL must be a publicly reachable HTTPS URL. Localhost is only for demo testing.</p>
+        </section>
+
+        <footer class="page-footer"><span>relay / business calling</span><span>Built for thoughtful, compliant customer communication.</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <noscript><p class="noscript">Relay needs JavaScript enabled to load the dashboard.</p></noscript>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

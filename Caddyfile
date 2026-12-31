@@ -1,0 +1,14 @@
+{$DOMAIN} {
+    # Twilio webhooks remain reachable; the app verifies their signatures.
+    handle /api/webhooks/* {
+        reverse_proxy app:3000
+    }
+
+    # The dashboard and all other routes require basic authentication.
+    handle {
+        basic_auth {
+            {$BASIC_AUTH_USER} {$BASIC_AUTH_PASSWORD_HASH}
+        }
+        reverse_proxy app:3000
+    }
+}

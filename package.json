@@ -1,0 +1,17 @@
+{
+  "name": "relay-business-calling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small business outbound calling service with a dashboard and Twilio integration.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test",
+    "setup:twilio": "node scripts/setup-twilio.mjs",
+    "config:check": "node scripts/check-config.mjs"
+  }
+}
